@@ -2,13 +2,15 @@
 
 **Nano Banana 3** (`gemini-nano-banana-3`) is Google's newest image generation and editing model, released on **December 8, 2026**. This page collects everything in one place: what Nano Banana 3 can do, where to use it, how much the Nano Banana 3 API costs, real examples next to Nano Banana Pro and Nano Banana 2, and prompts that work.
 
+**Official Runblob page:** [runblob.io/models/nano-banana-3](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3) · [на русском](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page-ru&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
+
 <p align="center">
   <img src="assets/nano-banana-3-poster.jpg" width="32%" alt="Nano Banana 3 example: Swiss-style typography poster">
   <img src="assets/nano-banana-3-stickers.jpg" width="32%" alt="Nano Banana 3 example: sticker sheet">
   <img src="assets/nano-banana-3-mug.jpg" width="32%" alt="Nano Banana 3 example: product photo">
 </p>
 
-> **Nano Banana 3 API on Runblob — coming next, cheaper than Google.** Google charges $0.0336 per 1K image. Runblob will launch Nano Banana 3 below that price, with no Google Cloud account and pay-as-you-go billing (cards, crypto, Russian cards and SBP). Nano Banana Pro and Nano Banana 2 are live today from $0.010 per image. [Get an API key →](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=status&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
+> **Nano Banana 3 API on Runblob — coming next, cheaper than Google.** Google charges $0.0336 per 1K image. Runblob will launch Nano Banana 3 below that price, with no Google Cloud account and pay-as-you-go billing (cards, crypto, Russian cards and SBP). Nano Banana Pro and Nano Banana 2 are live today from $0.010 per image. [Nano Banana 3 on Runblob: launch status and official demos →](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=status&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
 
 ## Contents
 
@@ -61,7 +63,7 @@ Google positions Nano Banana 3 as its most precise image model: instead of regen
 | **Gemini app** | everyone 18+ | free with limits; higher limits on paid Google AI plans |
 | **Gemini API / Google AI Studio** | developers | model `gemini-nano-banana-3`, **paid tier only — no free tier** |
 | **Google Cloud (Gemini for business)** | companies | generally available via the API |
-| **[Runblob API](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=where-table&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)** | developers, teams, agents | **coming next, below Google's price**; one REST API, no GCP project, Russian cards / SBP / crypto accepted |
+| **[Runblob API](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=where-table&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)** | developers, teams, agents | **coming next, below Google's price**; one REST API, no GCP project, Russian cards / SBP / crypto accepted |
 
 ## Nano Banana 3 price
 
@@ -179,13 +181,13 @@ Yes, through Runblob: one API key, pay as you go, Russian bank cards, SBP and cr
 
 **Что умеет:** 8K, прозрачный PNG, разбор картинки на 3–6 слоёв, слоёный SVG с редактируемым текстом, вырезание объектов, правка строго по маске, апскейл до 8K, перекраска по HEX и смена шрифта по названию, поиск Google при генерации, уровни «размышления».
 
-**Где попробовать:** в приложении Gemini (всем с 18 лет, с лимитами), в Gemini API (только платно, бесплатного тарифа нет) и скоро — в **[Runblob API](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=ru-where&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)**.
+**Где попробовать:** в приложении Gemini (всем с 18 лет, с лимитами), в Gemini API (только платно, бесплатного тарифа нет) и скоро — в **[Runblob API](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=ru-where&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)**.
 
 **Цена у Google:** $0,0336 за картинку 1K, $0,0504 — 2K, $0,113 — 4K, $0,3402 — 8K.
 
 **Nano Banana 3 в России:** на Runblob модель появится следующей и будет **дешевле официальной цены Google**. Без аккаунта Google Cloud и зарубежной карты: российские карты, СБП, криптовалюта, оплата по факту. Уже сейчас доступны Nano Banana Pro (от $0,013) и Nano Banana 2 (от $0,010).
 
-[Получить API-ключ →](https://runblob.io/?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=ru-cta&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
+[Nano Banana 3 на Runblob — статус запуска и демо →](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=ru-cta&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
 
 ---
 
