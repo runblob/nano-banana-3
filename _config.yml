@@ -1,0 +1,10 @@
+title: "Nano Banana 3 — guide, API, price and examples"
+description: "Nano Banana 3 (gemini-nano-banana-3) by Google: features, 8K, transparent PNG, layers and SVG, API price, real examples vs Nano Banana Pro and 2, prompts and FAQ."
+theme: jekyll-theme-cayman
+lang: en
+image: /assets/nano-banana-3-info.jpg
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - LICENSE
