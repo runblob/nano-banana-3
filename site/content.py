@@ -153,7 +153,7 @@ FAQ_INDEX = [
     ("Is Nano Banana 3 free?",
      "In the Gemini app it is offered with plan-dependent limits. In the Gemini API there is no free tier: the model is paid only. See <a href=\"/nano-banana-3/free/\">Is Nano Banana 3 free?</a>"),
     ("How much does the Nano Banana 3 API cost?",
-     "At Google: $0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K and $0.3402 per 8K; the Batch API is 50% off. Runblob will offer Nano Banana 3 below Google's price. "
+     "At Google: $0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K and $0.3402 per 8K; the Batch API is 50% off. On Runblob Nano Banana 3 (model v3) costs from $0.0070 per image, depending on your plan. "
      "See <a href=\"/nano-banana-3/price/\">Nano Banana 3 price</a>."),
     ("What is the Nano Banana 3 model id?", "gemini-nano-banana-3 — in the Gemini API and in Google Cloud (location global)."),
     ("Is Nano Banana 3 better than Nano Banana Pro?",
@@ -166,15 +166,15 @@ FAQ_INDEX = [
      "Google's model card lists blurry small text at 1K, weak long paragraphs, imperfect character consistency, mask and doodle edits that are followed only partly, "
      "left/right confusion and occasional timeouts."),
     ("Can I use the Nano Banana 3 API without a Google Cloud account or from Russia?",
-     "Yes, through Runblob: one API key, pay as you go, Russian bank cards, SBP and crypto accepted. Nano Banana 3 is coming next; Nano Banana Pro and Nano Banana 2 work today."),
+     "Yes, through Runblob: one API key, pay as you go, Russian bank cards, SBP and crypto accepted. Nano Banana 3 is live there as model v3, from $0.0070 per image depending on your plan."),
 ]
 
 FAQ_VS = [
     ("Is Nano Banana 3 better than Nano Banana Pro?",
      "It is better at precise edits, transparency, layers and SVG, and faster (median 7.6 s vs 12.3 s in a 175-call test). Pro is still slightly more reliable on exact poster text (10/10 vs 8/10 in the same test)."),
-    ("Is Nano Banana 3 cheaper than Nano Banana Pro?", "At Google, yes: $0.0336 per 1K image; the same test measured a mean of about $0.037 per call for Nano Banana 3 vs $0.137 for Pro. On Runblob, Pro already costs from $0.013."),
+    ("Is Nano Banana 3 cheaper than Nano Banana Pro?", "At Google, yes: $0.0336 per 1K image; the same test measured a mean of about $0.037 per call for Nano Banana 3 vs $0.137 for Pro. On Runblob, Nano Banana 3 costs from $0.0070 per image and Pro from $0.013."),
     ("Is there a Nano Banana 3 Pro?", "No. Google released one model, Nano Banana 3, with a thinking mode. Sites that sell a \"Nano Banana 3 Pro\" use the name for the older Nano Banana Pro."),
-    ("Which one should I use?", "Nano Banana 3 for editing, cutouts, layers, SVG and brand assets; Nano Banana Pro for text-heavy posters and when you need it today through the Runblob API; Nano Banana 2 for cheap bulk images."),
+    ("Which one should I use?", "Nano Banana 3 for editing, cutouts, layers, SVG and brand assets; Nano Banana Pro for text-heavy posters; Nano Banana 2 for cheap bulk images."),
 ]
 
 FAQ_PRICE = [
@@ -182,7 +182,7 @@ FAQ_PRICE = [
     ("Is there a discount for bulk generation?", "Yes, the Batch API is 50% off: $0.0168 per 1K image. Batch jobs are asynchronous."),
     ("How much do 1,000 Nano Banana 3 images cost?", "$33.60 at 1K, $50.40 at 2K, $113 at 4K and $340.20 at 8K at Google's standard price; half that in Batch."),
     ("Does search grounding cost extra?", "5,000 grounded requests a month are free (shared across Gemini 3 and newer models), then $14 per 1,000."),
-    ("What is the cheapest way to use Nano Banana?", "On Runblob, Nano Banana 2 Lite starts at $0.006 and Nano Banana 2 at $0.010 per image; Nano Banana 3 launches there below Google's price."),
+    ("What is the cheapest way to use Nano Banana?", "On Runblob: Nano Banana 2 Lite from $0.006, Nano Banana 3 from $0.0070 and Nano Banana 2 from $0.010 per image; the exact price depends on your plan."),
 ]
 
 FAQ_FREE = [
@@ -190,14 +190,14 @@ FAQ_FREE = [
     ("Can I use Nano Banana 3 for free in the Gemini app?",
      "Google says Nano Banana 3 is in the Gemini app for users 18+, with limits that vary by plan; some reports say the free plan excludes it in some countries, so check the plans page for your account."),
     ("Can I use Nano Banana 3 for free in Google AI Studio?", "AI Studio needs a paid API key or a Google AI Pro / Ultra subscription for this model."),
-    ("What is the cheapest paid option?", "Google's Batch API ($0.0168 per 1K image) or Runblob, where Nano Banana 3 launches below Google's price and Nano Banana 2 already costs from $0.010."),
+    ("What is the cheapest paid option?", "Google's Batch API ($0.0168 per 1K image) or Runblob, where Nano Banana 3 costs from $0.0070 per image depending on your plan, with no Google Cloud account."),
 ]
 
 FAQ_RU = [
     ("Что такое Nano Banana 3?", "Новая модель Google для генерации и редактирования изображений (gemini-nano-banana-3), вышла 8 декабря 2026 года. Умеет прозрачный PNG, слои, слоёный SVG, вырезание объектов, правку по маске и апскейл до 8K."),
     ("Nano Banana 3 бесплатно?", "В API — нет, бесплатного тарифа у Google нет. В приложении Gemini доступ и лимиты зависят от подписки."),
-    ("Сколько стоит Nano Banana 3 API?", "У Google: $0,0336 за картинку 1K, $0,0504 — 2K, $0,113 — 4K, $0,3402 — 8K; в Batch API — вдвое дешевле. На Runblob модель появится дешевле цены Google."),
-    ("Как пользоваться Nano Banana 3 в России?", "Через Runblob: один API-ключ, без аккаунта Google Cloud и зарубежной карты — российские карты, СБП и криптовалюта. Nano Banana Pro и 2 доступны уже сейчас."),
+    ("Сколько стоит Nano Banana 3 API?", "У Google: $0,0336 за картинку 1K, $0,0504 — 2K, $0,113 — 4K, $0,3402 — 8K; в Batch API — вдвое дешевле. На Runblob модель уже доступна — от $0,0070 за картинку в зависимости от тарифа."),
+    ("Как пользоваться Nano Banana 3 в России?", "Через Runblob: один API-ключ, без аккаунта Google Cloud и зарубежной карты — российские карты, СБП и криптовалюта. Nano Banana 3 уже доступна (model v3, от $0,0070), а также Pro и 2."),
     ("Nano Banana 3 лучше, чем Nano Banana Pro?", "Для правок, прозрачности, слоёв и SVG — да, и она быстрее. Для точного текста на постерах Pro пока чуть надёжнее."),
     ("Есть ли Nano Banana 3 Pro?", "Нет. Google выпустил одну модель — Nano Banana 3 с режимом «размышления». «Nano Banana 3 Pro» на сторонних сайтах — это старая Nano Banana Pro."),
 ]

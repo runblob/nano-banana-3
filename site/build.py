@@ -23,13 +23,14 @@ import content  # noqa: E402
 BASE = "/nano-banana-3/"
 ORIGIN = "https://runblob.github.io"
 INDEXNOW_KEY = "9c1f4e7a2b6d4f0e8a3c5b7d9e1f2a4c"
-TODAY = "2026-12-08"
+PUBLISHED = "2026-12-08"
+TODAY = "2026-12-09"
 NUMBERS = {9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
 
 PAGES = {
     "index": dict(path="", lang="en", alt="ru/", crumb="Nano Banana 3",
                   title="Nano Banana 3 — features, API price, examples and prompts",
-                  description="Nano Banana 3 (gemini-nano-banana-3) by Google: what's new, where to use it, API price per image, real examples next to Nano Banana Pro and Nano Banana 2, prompt guide and FAQ.",
+                  description="Nano Banana 3 (gemini-nano-banana-3) by Google: what's new, where to use it, API price per image, real examples next to Nano Banana Pro and 2, prompts and FAQ. Live on Runblob API from $0.0070 per image.",
                   image="assets/nano-banana-3-info.jpg", faq=content.FAQ_INDEX),
     "vs-pro": dict(path="vs-pro/", lang="en", alt="ru/", crumb="Nano Banana 3 vs Nano Banana Pro",
                    title="Nano Banana 3 vs Nano Banana Pro (and Nano Banana 2) — same prompts, side by side",
@@ -37,7 +38,7 @@ PAGES = {
                    image="assets/nano-banana-3-poster.jpg", faq=content.FAQ_VS),
     "price": dict(path="price/", lang="en", alt="ru/", crumb="Nano Banana 3 price",
                   title="Nano Banana 3 price — API cost per image at 1K, 2K, 4K and 8K",
-                  description="How much Nano Banana 3 costs: Gemini API price per image at 1K/2K/4K/8K, Batch API, token pricing, search grounding, cost per 1,000 images, and cheaper options on Runblob.",
+                  description="How much Nano Banana 3 costs: Gemini API price per image at 1K/2K/4K/8K, Batch API, token pricing, search grounding, cost per 1,000 images, and Nano Banana 3 on Runblob from $0.0070 per image.",
                   image="assets/nano-banana-3-info.jpg", faq=content.FAQ_PRICE),
     "free": dict(path="free/", lang="en", alt="ru/", crumb="Is Nano Banana 3 free?",
                  title="Is Nano Banana 3 free? Where to use it for free and what the API costs",
@@ -49,7 +50,7 @@ PAGES = {
                     image="assets/gallery/comic-pro.jpg", faq=[]),
     "ru": dict(path="ru/", lang="ru", alt="", crumb="Nano Banana 3 на русском",
                title="Nano Banana 3 — что умеет, цена, как пользоваться в России",
-               description="Nano Banana 3 от Google: прозрачный PNG, слои, SVG, правка по маске, до 8K. Цена API, бесплатно ли, сравнение с Nano Banana Pro и 2, промпты и как пользоваться из России без зарубежной карты.",
+               description="Nano Banana 3 от Google: прозрачный PNG, слои, SVG, правка по маске, до 8K. Цена API, бесплатно ли, сравнение с Nano Banana Pro и 2, промпты и в Runblob — от $0,0070 за картинку, из России без зарубежной карты.",
                image="assets/nano-banana-3-info.jpg", faq=content.FAQ_RU),
 }
 
@@ -74,7 +75,7 @@ def url(page: dict) -> str:
 def jsonld(name: str, page: dict) -> str:
     data = [
         {"@context": "https://schema.org", "@type": "TechArticle", "headline": page["title"], "description": page["description"],
-         "inLanguage": page["lang"], "about": "Nano Banana 3 (gemini-nano-banana-3)", "datePublished": TODAY, "dateModified": TODAY,
+         "inLanguage": page["lang"], "about": "Nano Banana 3 (gemini-nano-banana-3)", "datePublished": PUBLISHED, "dateModified": TODAY,
          "image": ORIGIN + BASE + page["image"], "mainEntityOfPage": url(page),
          "author": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"},
          "publisher": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"}},
