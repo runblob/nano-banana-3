@@ -1,0 +1,117 @@
+<div class="wrap crumbs">
+  <span><a href="{{BASE}}">Nano Banana 3</a> &nbsp;/&nbsp; <b>На русском</b></span>
+  <span class="mono">Сверено с анонсом, карточкой модели и ценами Google, 8 декабря 2026</span>
+</div>
+
+<header class="wrap page-hero">
+  <div class="eyebrow"><span class="mono">Google DeepMind · вышла 8 декабря 2026</span></div>
+  <h1>Nano Banana 3 — что умеет, сколько стоит и как пользоваться в России</h1>
+  <p class="lead">Nano Banana 3 — новая модель Google для генерации и редактирования изображений. Она меняет один объект и не трогает остальные пиксели, разбирает картинку на слои, отдаёт прозрачный PNG и редактируемый SVG, увеличивает до 8K. Ниже — возможности, цены, честное сравнение с Nano Banana Pro и Nano Banana 2 и как работать с моделью без зарубежной карты.</p>
+  <div class="cta">
+    <a class="btn btn-accent" href="{{L:hero-get-key}}">Получить API-ключ</a>
+    <a class="btn btn-ghost" href="{{P:hero-model-page:ru}}">Nano Banana 3 на Runblob</a>
+  </div>
+  <table class="facts">
+    <tr><th class="mono">ID модели</th><td><code>gemini-nano-banana-3</code></td></tr>
+    <tr><th class="mono">Основа</th><td>адаптирована из Gemini 3.6 Flash, знания до марта 2026</td></tr>
+    <tr><th class="mono">Разрешение</th><td>нативно 1K и 2K, апскейл до 4K и 8K</td></tr>
+    <tr><th class="mono">Цена у Google</th><td>от $0,0336 за картинку 1K · бесплатного API нет</td></tr>
+    <tr><th class="mono">В Runblob</th><td>готовим запуск — дешевле цены Google</td></tr>
+  </table>
+</header>
+
+<section id="new"><div class="wrap">
+  <div class="label"><b>01</b>Что нового</div>
+  <h2>Что умеет Nano Banana 3</h2>
+  <div class="grid">
+    <div class="feat"><h4>Прозрачный PNG</h4><p>Настоящий альфа-канал для стикеров, иконок, логотипов и предметки — без отдельного удаления фона.</p><span class="mono">0,93 против 0,429 у 2.1</span></div>
+    <div class="feat"><h4>Разбор на слои</h4><p>Одна картинка превращается в 3–6 слоёв на весь холст: фон, объекты, текст, скрытые места дорисованы.</p><span class="mono">3–6 PNG за один вызов</span></div>
+    <div class="feat"><h4>Слоёный SVG</h4><p>Редактируемый SVG с живым текстом и группами слоёв плюс плоское PNG-превью.</p><span class="mono">SVG_LAYERING</span></div>
+    <div class="feat"><h4>Правка по маске</h4><p>Меняется только белая область маски, всё остальное остаётся пиксель в пиксель.</p><span class="mono">BASE_IMAGE + MASK</span></div>
+    <div class="feat"><h4>Апскейл до 8K</h4><p>Увеличение готовой картинки до 2K, 4K или 8K без смены композиции.</p><span class="mono">UPSCALE</span></div>
+    <div class="feat"><h4>Цвета бренда и шрифты</h4><p>Перекраска по HEX-коду и смена шрифта по названию.</p><span class="mono">#FF5A1F · Helvetica</span></div>
+  </div>
+  <p class="note">Слабые места по карточке модели: мелкий текст в 1K может размываться, длинные абзацы, постоянство персонажа, путаница «лево/право»; маски и каракули соблюдаются не всегда. {{SRC:card}}</p>
+</div></section>
+
+<section id="price" class="alt"><div class="wrap">
+  <div class="label"><b>02</b>Цена</div>
+  <h2>Сколько стоит Nano Banana 3</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Разрешение</th><th>Google</th><th>Google Batch (−50%)</th><th>1000 картинок</th></tr>
+    <tr><td>1K</td><td>$0,0336</td><td class="dim">$0,0168</td><td>$33,60</td></tr>
+    <tr><td>2K</td><td>$0,0504</td><td class="dim">$0,0252</td><td>$50,40</td></tr>
+    <tr><td>4K</td><td>$0,113</td><td class="dim">$0,0565</td><td>$113,00</td></tr>
+    <tr><td>8K</td><td>$0,3402</td><td class="dim">$0,1701</td><td>$340,20</td></tr>
+  </table></div>
+  <h3>Nano Banana на Runblob уже сейчас</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Модель</th><th>1K</th><th>2K</th><th>4K</th></tr>
+    <tr><td>Nano Banana 3</td><td class="hl" colspan="3">скоро — дешевле Google</td></tr>
+    <tr><td>Nano Banana Pro</td><td class="hl">$0,013</td><td class="hl">$0,015</td><td class="hl">$0,018</td></tr>
+    <tr><td>Nano Banana 2.1</td><td class="hl">$0,010</td><td class="hl">$0,011</td><td class="hl">$0,015</td></tr>
+    <tr><td>Nano Banana 2</td><td class="hl">$0,010</td><td class="hl">$0,011</td><td class="hl">$0,0128</td></tr>
+    <tr><td>Nano Banana 2 Lite</td><td class="hl">$0,006</td><td class="dim">—</td><td class="dim">—</td></tr>
+  </table></div>
+  <p class="note">Цены Runblob «от», на тарифе Pro; неудачная генерация возвращается автоматически. {{SRC:pricing}}</p>
+</div></section>
+
+<section id="free"><div class="wrap split">
+  <div>
+    <div class="label"><b>03</b>Бесплатно?</div>
+    <h2>Можно ли пользоваться бесплатно</h2>
+    <p class="sub">Частично. В приложении Gemini модель доступна с лимитами по подписке, в Gemini API бесплатного тарифа нет совсем.</p>
+    <div class="status">
+      <span class="mono">Важно</span>
+      <p>Google не публикует точные лимиты в штуках; часть пользователей сообщает, что на бесплатном плане модель доступна не во всех странах.</p>
+    </div>
+  </div>
+  <div class="list">
+    <div class="row"><i></i><h4>Приложение Gemini</h4><span class="mono">лимиты</span><p>До 4 картинок за запрос, на AI Pro и Ultra — до 10. Редактор: Restyle, Select, Resize, Erase.</p></div>
+    <div class="row"><i></i><h4>Google Flow</h4><span class="mono">бесплатно</span><p>Открыт всем в поддерживаемых странах; расширенные функции — по подписке.</p></div>
+    <div class="row"><i></i><h4>Gemini API / AI Studio</h4><span class="mono">платно</span><p>Нужен платный ключ или подписка AI Pro / Ultra.</p></div>
+  </div>
+</div>
+<div class="wrap"><p class="note">{{SRC:app,limits}}</p></div></section>
+
+<section id="russia" class="alt"><div class="wrap split">
+  <div>
+    <div class="label"><b>04</b>Из России</div>
+    <h2>Как пользоваться Nano Banana 3 в России</h2>
+    <p class="sub">Gemini API требует аккаунт Google Cloud и зарубежную карту. Runblob даёт тот же доступ через один API-ключ с оплатой российскими картами и СБП.</p>
+    <div class="cta"><a class="btn btn-accent" href="{{L:russia-get-key}}">Получить API-ключ</a><a class="btn btn-ghost" href="{{P:russia-model-page:ru}}">Страница модели</a></div>
+  </div>
+  <ol class="steps">
+    <li><b>Зарегистрируйтесь на runblob.io</b>Почта или аккаунт Google.</li>
+    <li><b>Пополните баланс</b>Российские карты, СБП или криптовалюта; подписки нет, платите за картинки.</li>
+    <li><b>Создайте API-ключ</b>Один ключ для всех моделей Nano Banana, ChatGPT Image, Kling, Seedance.</li>
+    <li><b>Генерируйте</b>Nano Banana Pro и 2 — уже сейчас; Nano Banana 3 появится в том же API.</li>
+  </ol>
+</div></section>
+
+<section id="examples"><div class="wrap">
+  <div class="label"><b>05</b>Примеры</div>
+  <h2>Nano Banana 3 против Nano Banana Pro и Nano Banana 2</h2>
+  <p class="sub">Один и тот же промпт, первый результат, без правок. Nano Banana 3 — в приложении Gemini 8 декабря 2026; Nano Banana Pro и Nano Banana 2 — через API Runblob в 2K.</p>
+  {{COMPARE}}
+  <p class="note">Тесты независимых авторов: медианное время ответа Nano Banana 3 — 7,6 с против 12,3 с у Pro; точный текст постера — 8 из 10 против 10 из 10 у Pro. {{SRC:devto}} · <a href="{{BASE}}vs-pro/">подробное сравнение (EN) →</a> · <a href="{{BASE}}prompts/">галерея промптов (EN) →</a></p>
+</div></section>
+
+<section id="prompts" class="alt"><div class="wrap">
+  <div class="label"><b>06</b>Промпты</div>
+  <h2>Как писать промпты для Nano Banana 3</h2>
+  <ol class="steps">
+    <li><b>Точный текст — в кавычках</b>Заголовок "NANO BANANA" и стандартный шрифт по названию: «Helvetica Bold».</li>
+    <li><b>Описывайте сцену предложениями</b>Объект, место, свет, камера, стиль — лучше списка тегов.</li>
+    <li><b>Прозрачность — без «пола»</b>Просите прозрачный фон и не упоминайте пол, подиум и тень на земле.</li>
+    <li><b>Для слоёв называйте каждый объект</b>И ставьте уровень размышления <code>high</code>.</li>
+    <li><b>Черновик в 1K–2K, потом апскейл</b>Перебирайте варианты дёшево, в 4K/8K — только финал.</li>
+  </ol>
+  <p class="note">{{SRC:prompting}}</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="label"><b>07</b>FAQ</div>
+  <h2>Частые вопросы о Nano Banana 3</h2>
+  <div class="faq">{{FAQ}}</div>
+</div></section>

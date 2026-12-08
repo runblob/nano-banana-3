@@ -4,6 +4,8 @@
 
 **Website:** [runblob.github.io/nano-banana-3](https://runblob.github.io/nano-banana-3/) · **Official Runblob page:** [runblob.io/models/nano-banana-3](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3) · [на русском](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page-ru&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
 
+**Guides:** [Nano Banana 3 vs Nano Banana Pro](https://runblob.github.io/nano-banana-3/vs-pro/) · [Nano Banana 3 price](https://runblob.github.io/nano-banana-3/price/) · [Is Nano Banana 3 free?](https://runblob.github.io/nano-banana-3/free/) · [Prompt gallery](https://runblob.github.io/nano-banana-3/prompts/) · [Nano Banana 3 на русском](https://runblob.github.io/nano-banana-3/ru/)
+
 <p align="center">
   <img src="assets/nano-banana-3-poster.jpg" width="32%" alt="Nano Banana 3 example: Swiss-style typography poster">
   <img src="assets/nano-banana-3-stickers.jpg" width="32%" alt="Nano Banana 3 example: sticker sheet">

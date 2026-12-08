@@ -1,136 +1,178 @@
-"""Builds index.html for GitHub Pages from site/index.src.html.  python3 site/build.py
+"""Builds the GitHub Pages site (https://runblob.github.io/nano-banana-3/) from site/.  python3 site/build.py
 
-Every link to runblob.io carries UTM tags and the campaign link code (rb_cl), so site analytics
-attributes visits from this page: utm_source=github, utm_medium=pages, utm_campaign=nano-banana-3.
+site/site.css            shared styles (written to assets/site.css)
+site/nav.html, footer.html  shared layout
+site/pages/<name>.html   page bodies; PAGES below holds each page's path, language and meta
+site/content.py          comparison scenes, gallery prompts and FAQ texts
+
+Every link to runblob.io carries UTM tags and the campaign link code (rb_cl), so site analytics attributes
+visits from these pages: utm_source=github, utm_medium=pages, utm_campaign=nano-banana-3, utm_content=<page>-<place>.
 """
 import html
 import json
 import re
+import sys
 from pathlib import Path
 from urllib.parse import urlencode
 
-ROOT = Path(__file__).resolve().parent.parent
-TAGS = dict(utm_source="github", utm_medium="pages", utm_campaign="nano-banana-3", utm_term="nano-banana-3", rb_cl="gh-nano-banana-3")
+SITE = Path(__file__).resolve().parent
+ROOT = SITE.parent
+sys.path.insert(0, str(SITE))
+import content  # noqa: E402
+
+BASE = "/nano-banana-3/"
+ORIGIN = "https://runblob.github.io"
+INDEXNOW_KEY = "9c1f4e7a2b6d4f0e8a3c5b7d9e1f2a4c"
+TODAY = "2026-12-08"
+NUMBERS = {9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
+
+PAGES = {
+    "index": dict(path="", lang="en", alt="ru/", crumb="Nano Banana 3",
+                  title="Nano Banana 3 — features, API price, examples and prompts",
+                  description="Nano Banana 3 (gemini-nano-banana-3) by Google: what's new, where to use it, API price per image, real examples next to Nano Banana Pro and Nano Banana 2, prompt guide and FAQ.",
+                  image="assets/nano-banana-3-info.jpg", faq=content.FAQ_INDEX),
+    "vs-pro": dict(path="vs-pro/", lang="en", alt="ru/", crumb="Nano Banana 3 vs Nano Banana Pro",
+                   title="Nano Banana 3 vs Nano Banana Pro (and Nano Banana 2) — same prompts, side by side",
+                   description="Nano Banana 3 vs Nano Banana Pro vs Nano Banana 2 on identical prompts: text, infographics, photos, stickers, brand color. Features, price per image and which one to use.",
+                   image="assets/nano-banana-3-poster.jpg", faq=content.FAQ_VS),
+    "price": dict(path="price/", lang="en", alt="ru/", crumb="Nano Banana 3 price",
+                  title="Nano Banana 3 price — API cost per image at 1K, 2K, 4K and 8K",
+                  description="How much Nano Banana 3 costs: Gemini API price per image at 1K/2K/4K/8K, Batch API, token pricing, search grounding, cost per 1,000 images, and cheaper options on Runblob.",
+                  image="assets/nano-banana-3-info.jpg", faq=content.FAQ_PRICE),
+    "free": dict(path="free/", lang="en", alt="ru/", crumb="Is Nano Banana 3 free?",
+                 title="Is Nano Banana 3 free? Where to use it for free and what the API costs",
+                 description="Can you use Nano Banana 3 for free? Gemini app access and limits, why the Gemini API has no free tier, and the cheapest way to generate with Nano Banana models.",
+                 image="assets/nano-banana-3-stickers.jpg", faq=content.FAQ_FREE),
+    "prompts": dict(path="prompts/", lang="en", alt="ru/", crumb="Nano Banana 3 prompts",
+                    title="Nano Banana 3 prompts — tested prompt gallery with results",
+                    description="Tested Nano Banana prompts with real results: comics, menus, maps, infographics, app UI, product shots, funny photos. Copy a prompt and run it on Nano Banana 3, Pro or 2.",
+                    image="assets/gallery/comic-pro.jpg", faq=[]),
+    "ru": dict(path="ru/", lang="ru", alt="", crumb="Nano Banana 3 на русском",
+               title="Nano Banana 3 — что умеет, цена, как пользоваться в России",
+               description="Nano Banana 3 от Google: прозрачный PNG, слои, SVG, правка по маске, до 8K. Цена API, бесплатно ли, сравнение с Nano Banana Pro и 2, промпты и как пользоваться из России без зарубежной карты.",
+               image="assets/nano-banana-3-info.jpg", faq=content.FAQ_RU),
+}
+
+T = {
+    "en": {"get-key": "Get an API key", "lang-label": "RU",
+           "disclaimer": "Nano Banana, Gemini and SynthID are trademarks of Google LLC. This site is independent and is not affiliated with or endorsed by Google."},
+    "ru": {"get-key": "Получить API-ключ", "lang-label": "EN",
+           "disclaimer": "Nano Banana, Gemini и SynthID — товарные знаки Google LLC. Сайт независимый и не связан с Google."},
+}
 
 
-def tagged(path: str, content: str) -> str:
-    q = dict(TAGS)
-    q["utm_content"] = content
-    order = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "rb_cl"]
-    return f"https://runblob.io{path}?" + urlencode([(k, q[k]) for k in order])
+def tagged(path: str, place: str) -> str:
+    q = [("utm_source", "github"), ("utm_medium", "pages"), ("utm_campaign", "nano-banana-3"),
+         ("utm_content", place), ("utm_term", "nano-banana-3"), ("rb_cl", "gh-nano-banana-3")]
+    return f"https://runblob.io{path}?" + urlencode(q)
 
 
-FAQ = [
-    ("What is Nano Banana 3?",
-     "Nano Banana 3 (gemini-nano-banana-3) is Google's image generation and editing model released on December 8, 2026. "
-     "It adds transparent PNG, layer decomposition, layered SVG, object segmentation, hard-mask editing and upscaling up to 8K."),
-    ("When was Nano Banana 3 released?",
-     "On December 8, 2026, as a generally available model in the Gemini API and the Gemini app."),
-    ("Is Nano Banana 3 free?",
-     "In the Gemini app it is available to users 18+ with limits that depend on the Google plan. "
-     "In the Gemini API there is no free tier: the model is paid only."),
-    ("How much does the Nano Banana 3 API cost?",
-     "At Google: $0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K and $0.3402 per 8K; the Batch API is 50% off. "
-     "Runblob will offer Nano Banana 3 below Google's price."),
-    ("What is the Nano Banana 3 model id?", "gemini-nano-banana-3."),
-    ("Is Nano Banana 3 better than Nano Banana Pro?",
-     "In our same-prompt test it was better at typography, infographics and photorealism, and it adds features Pro does not have: "
-     "transparency, layers, SVG, masks and 8K. Nano Banana Pro remains a strong, cheaper choice for most images."),
-    ("What is the maximum resolution of Nano Banana 3?",
-     "8K. Google describes native 1K and 2K output with upscaling to 4K and 8K; the model can also upscale existing images."),
-    ("Can Nano Banana 3 make transparent PNGs and SVG?",
-     "Yes. It generates transparent RGBA PNGs natively and can return a layered, editable SVG with live text plus a PNG preview."),
-    ("Can I use the Nano Banana 3 API without a Google Cloud account or from Russia?",
-     "Yes, through Runblob: one API key, pay as you go, Russian bank cards, SBP and crypto accepted. "
-     "Nano Banana 3 is coming next; Nano Banana Pro and Nano Banana 2 work today."),
-]
-
-SCENES = [
-    ("poster", "Typography poster", "3:4",
-     'Minimalist Swiss-style concert poster. Large bold headline text "NANO BANANA" at the top, subtitle "LIVE IN TOKYO · 12.08.2026" below it, '
-     "a single giant yellow banana built from simple geometric shapes in the center, off-white paper background, red and black accents, subtle print grain texture.",
-     "Nano Banana 3 sets the cleanest type and a real Swiss grid (one small label repeats); its banana is flat rather than geometric. "
-     "Pro and 2 follow the geometric brief more literally and also keep the text clean."),
-    ("info", "Infographic", "16:9",
-     "Clean flat infographic titled 'How a banana ripens' with 5 numbered stages from green to brown, each stage labeled with a short caption "
-     "and the number of days, white background, modern sans-serif typography.",
-     "Nano Banana 3 is publish-ready: title, subtitle, five stages, day ranges, captions and a starchy → sweeter axis, no typos. "
-     "Pro and 2 also get every stage and day range right."),
-    ("city", "Detail & realism", "16:9",
-     "Wide aerial photograph of a dense coastal city at golden hour: hundreds of small boats in the harbor, a red lighthouse, narrow streets with tiny people, "
-     "terracotta roofs, sharp detail everywhere, realistic DSLR photo.",
-     "Nano Banana 3 is the most photographic: haze on the coastline, café umbrellas and tiny people that hold up when you zoom in. Pro and 2 are close behind."),
-    ("stickers", "Sticker sheet", "1:1",
-     "A sheet of six die-cut vinyl stickers on a plain white background: a banana astronaut, a banana skateboarding, a banana DJ with headphones, a banana wizard, "
-     "a banana surfing a wave, a banana holding a coffee cup. Bold clean outlines, white sticker border around each, glossy finish, cute modern cartoon style.",
-     "All three draw the six characters correctly; Nano Banana 3 keeps one character design across the sheet and adds small details unasked."),
-    ("mug", "Brand colour (HEX)", "4:5",
-     "Studio product photo of a glossy ceramic coffee mug in vivid orange-red color (hex FF5A1F), standing on a light grey seamless background next to a ripe yellow banana. "
-     "Soft daylight from the left, gentle shadow, minimal premium catalog style, sharp focus.",
-     "All three land in the same orange-red range; in a text prompt a HEX code is a hint for every model. "
-     "Exact colour is what Nano Banana 3's HEX recolouring and mask editing are for."),
-]
+def url(page: dict) -> str:
+    return ORIGIN + BASE + page["path"]
 
 
-def compare() -> str:
-    out = []
-    for key, title, ar, prompt, verdict in SCENES:
-        figs = [
-            ("nb3", f"assets/nano-banana-3-{key}.jpg", "Nano Banana 3", "Gemini app"),
-            ("", f"assets/nano-banana-{key}-pro.jpg", "Nano Banana Pro", "from $0.015"),
-            ("", f"assets/nano-banana-{key}-v2.jpg", "Nano Banana 2", "from $0.011"),
-        ]
-        cells = "".join(
-            f'<figure class="{cls}"><img src="{src}" alt="{name} — {html.escape(title.lower())} example" loading="lazy">'
-            f"<figcaption>{name}<span>{note}</span></figcaption></figure>"
-            for cls, src, name, note in figs
-        )
-        out.append(
-            f'<h3>{html.escape(title)}</h3><div class="prompt"><span class="mono">Prompt · {ar}</span>{html.escape(prompt)}</div>'
-            f'<div class="cmp">{cells}</div><p class="verdict">{html.escape(verdict)}</p>'
-        )
-    return "\n".join(out)
-
-
-def faq_html() -> str:
-    return "".join(f"<details><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>" for q, a in FAQ)
-
-
-def jsonld() -> str:
+def jsonld(name: str, page: dict) -> str:
     data = [
-        {
-            "@context": "https://schema.org", "@type": "TechArticle",
-            "headline": "Nano Banana 3 — features, API price, examples and prompts",
-            "about": "Nano Banana 3 (gemini-nano-banana-3)", "datePublished": "2026-12-08", "dateModified": "2026-12-08",
-            "image": "https://runblob.github.io/nano-banana-3/assets/nano-banana-3-info.jpg",
-            "author": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"},
-            "publisher": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"},
-            "mainEntityOfPage": "https://runblob.github.io/nano-banana-3/",
-        },
-        {
-            "@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ],
-        },
+        {"@context": "https://schema.org", "@type": "TechArticle", "headline": page["title"], "description": page["description"],
+         "inLanguage": page["lang"], "about": "Nano Banana 3 (gemini-nano-banana-3)", "datePublished": TODAY, "dateModified": TODAY,
+         "image": ORIGIN + BASE + page["image"], "mainEntityOfPage": url(page),
+         "author": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"},
+         "publisher": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"}},
     ]
+    if name != "index":
+        data.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Nano Banana 3", "item": url(PAGES["index"])},
+            {"@type": "ListItem", "position": 2, "name": page["crumb"], "item": url(page)}]})
+    if page["faq"]:
+        data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in page["faq"]]})
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
-def build() -> None:
-    src = (ROOT / "site" / "index.src.html").read_text()
-    src = src.replace("{{COMPARE}}", compare()).replace("{{FAQ}}", faq_html()).replace("{{JSONLD}}", jsonld())
-    src = re.sub(r"\{\{L:([a-z0-9-]+)\}\}", lambda m: html.escape(tagged("/", m.group(1))), src)
-    src = re.sub(r"\{\{P:([a-z0-9-]+)(?::(ru|en))?\}\}",
-                 lambda m: html.escape(tagged(f"/{m.group(2) or 'en'}/models/nano-banana-3", m.group(1))), src)
-    left = re.findall(r"\{\{[^}]*\}\}", src)
+def head(name: str, page: dict) -> str:
+    alt_links = []
+    if page["lang"] == "en":
+        alt_links += [f'<link rel="alternate" hreflang="en" href="{url(page)}">', f'<link rel="alternate" hreflang="ru" href="{url(PAGES["ru"])}">',
+                      f'<link rel="alternate" hreflang="x-default" href="{url(page)}">']
+    else:
+        alt_links += [f'<link rel="alternate" hreflang="ru" href="{url(page)}">', f'<link rel="alternate" hreflang="en" href="{url(PAGES["index"])}">',
+                      f'<link rel="alternate" hreflang="x-default" href="{url(PAGES["index"])}">']
+    e = html.escape
+    return f"""<!doctype html>
+<html lang="{page['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(page['title'])} | Runblob</title>
+<meta name="description" content="{e(page['description'])}">
+<link rel="canonical" href="{url(page)}">
+{chr(10).join(alt_links)}
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nano Banana 3 guide by Runblob">
+<meta property="og:title" content="{e(page['title'])}">
+<meta property="og:description" content="{e(page['description'])}">
+<meta property="og:url" content="{url(page)}">
+<meta property="og:image" content="{ORIGIN + BASE + page['image']}">
+<meta property="og:locale" content="{'ru_RU' if page['lang'] == 'ru' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{BASE}assets/site.css">
+<script type="application/ld+json">{jsonld(name, page)}</script>
+</head>
+<body>
+"""
+
+
+def faq_html(items) -> str:
+    return "".join(f"<details><summary>{html.escape(q)}</summary><p>{a}</p></details>" for q, a in items)
+
+
+def fill(text: str, name: str, page: dict) -> str:
+    lang = page["lang"]
+    text = (text.replace("{{COMPARE}}", content.compare_html(BASE, lang))
+                .replace("{{GALLERY}}", content.gallery_html(BASE))
+                .replace("{{GALLERY_COUNT}}", NUMBERS.get(len(content.gallery_ready()), str(len(content.gallery_ready()))))
+                .replace("{{FAQ}}", faq_html(page["faq"]))
+                .replace("{{BARS}}", content.bars_html())
+                .replace("{{BASE}}", BASE)
+                .replace("{{ALTLANG_PATH}}", PAGES["ru"]["path"] if lang == "en" else "")
+                .replace("{{ALTLANG}}", "ru" if lang == "en" else "en")
+                .replace("{{ALTLANG_LABEL}}", T[lang]["lang-label"]))
+    text = re.sub(r"\{\{T:([a-z-]+)\}\}", lambda m: T[lang][m.group(1)], text)
+    text = re.sub(r"\{\{SRC:([a-z,]+)\}\}", lambda m: content.src(*m.group(1).split(",")), text)
+    if lang == "ru":
+        text = text.replace('<span class="src">Sources: ', '<span class="src">Источники: ')
+    prefix = "home" if name == "index" else name
+    text = re.sub(r"\{\{L:([a-z0-9-]+)\}\}", lambda m: html.escape(tagged("/", f"{prefix}-{m.group(1)}")), text)
+    text = re.sub(r"\{\{P:([a-z0-9-]+)(?::(ru|en))?\}\}",
+                  lambda m: html.escape(tagged(f"/{m.group(2) or lang}/models/nano-banana-3", f"{prefix}-{m.group(1)}")), text)
+    left = re.findall(r"\{\{[^}]*\}\}", text)
     if left:
-        raise SystemExit(f"unfilled placeholders: {left}")
-    (ROOT / "index.html").write_text(src)
+        raise SystemExit(f"{name}: unfilled placeholders {left}")
+    return text
+
+
+def build() -> None:
+    nav = (SITE / "nav.html").read_text()
+    footer = (SITE / "footer.html").read_text()
+    (ROOT / "assets").mkdir(exist_ok=True)
+    (ROOT / "assets" / "site.css").write_text((SITE / "site.css").read_text())
+    for name, page in PAGES.items():
+        body = (SITE / "pages" / f"{name}.html").read_text()
+        doc = head(name, page) + fill(nav + "\n" + body + "\n" + footer, name, page) + "</body>\n</html>\n"
+        out = ROOT / page["path"] / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(doc)
+        print(f"{BASE}{page['path']:10s} {len(doc):6d} bytes")
     (ROOT / ".nojekyll").write_text("")
-    (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://runblob.github.io/nano-banana-3/sitemap.xml\n")
-    (ROOT / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        "  <url><loc>https://runblob.github.io/nano-banana-3/</loc><lastmod>2026-12-08</lastmod></url>\n</urlset>\n")
-    print("index.html", len(src), "bytes")
+    (ROOT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}{BASE}sitemap.xml\n")
+    urls = "".join(f"  <url><loc>{url(p)}</loc><lastmod>{TODAY}</lastmod></url>\n" for p in PAGES.values())
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 
 
 if __name__ == "__main__":

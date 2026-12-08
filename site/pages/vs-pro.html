@@ -1,0 +1,78 @@
+<div class="wrap crumbs">
+  <span><a href="{{BASE}}">Nano Banana 3</a> &nbsp;/&nbsp; <b>vs Nano Banana Pro</b></span>
+  <span class="mono">Same prompts, first result, no edits · 8 Dec 2026</span>
+</div>
+
+<header class="wrap page-hero">
+  <div class="eyebrow"><span class="mono">Comparison</span></div>
+  <h1>Nano Banana 3 vs Nano Banana Pro</h1>
+  <p class="lead">Nano Banana 3 is Google's new editing-first model; Nano Banana Pro is the quality model from 2025. We ran the same prompts on both — and on Nano Banana 2 — and collected Google's own evaluations and independent tests. Short answer: Nano Banana 3 wins on editing, transparency, layers, SVG and speed; Pro is still a touch more reliable on exact poster text.</p>
+  <div class="cta">
+    <a class="btn btn-accent" href="#side-by-side">See the side-by-side</a>
+    <a class="btn btn-ghost" href="{{L:hero-get-key}}">Try Pro and 2 via API</a>
+  </div>
+</header>
+
+<section id="table"><div class="wrap">
+  <div class="label"><b>01</b>At a glance</div>
+  <h2>Feature comparison</h2>
+  <div class="scroll"><table class="tbl">
+    <tr><th></th><th>Nano Banana 3</th><th>Nano Banana Pro</th><th>Nano Banana 2 / 2.1</th></tr>
+    <tr><td>Released</td><td>Dec 2026</td><td class="dim">Nov 2025</td><td class="dim">2026</td></tr>
+    <tr><td>Built on</td><td>Gemini 3.6 Flash</td><td class="dim">—</td><td class="dim">—</td></tr>
+    <tr><td>Resolution</td><td>native 1K/2K, upscaling to 4K/8K</td><td class="dim">up to 4K</td><td class="dim">up to 4K</td></tr>
+    <tr><td>Transparent PNG</td><td class="hl">native alpha</td><td class="dim">— (paints a checkerboard)</td><td class="dim">—</td></tr>
+    <tr><td>Layers / layered SVG</td><td class="hl">yes</td><td class="dim">—</td><td class="dim">—</td></tr>
+    <tr><td>Mask editing</td><td class="hl">hard mask, pixels outside stay identical</td><td class="dim">by prompt</td><td class="dim">by prompt</td></tr>
+    <tr><td>HEX recolour, font by name</td><td class="hl">yes</td><td class="dim">hint only</td><td class="dim">hint only</td></tr>
+    <tr><td>Median latency</td><td>7.6 s</td><td class="dim">12.3 s</td><td class="dim">8.3 s (2.1)</td></tr>
+    <tr><td>Exact poster text</td><td>8/10</td><td class="hl">10/10</td><td class="dim">—</td></tr>
+    <tr><td>Google price, 1K</td><td>$0.0336</td><td class="dim">higher</td><td class="dim">—</td></tr>
+    <tr><td>On Runblob</td><td>coming, below Google</td><td class="hl">from $0.013</td><td class="hl">from $0.010</td></tr>
+  </table></div>
+  <p class="note">Latency and poster scores: an independent 175-call test. {{SRC:devto,card}}</p>
+</div></section>
+
+<section id="evals" class="alt"><div class="wrap">
+  <div class="label"><b>02</b>Benchmarks</div>
+  <h2>What Google's evaluations say</h2>
+  <p class="sub">From the Nano Banana 3 model card, against Nano Banana 2.1 and OpenAI's GPT-Image-2.5 "Sunburst".</p>
+  <div class="bars">{{BARS}}</div>
+  <p class="note">Nano Banana 3 does not win everything: on Google's own charts it trails GPT-Image-2.5 on colour control (1033 vs 1146 Elo) and Nano Banana 2.1 on stylization (1040 vs 1098). {{SRC:card}}</p>
+</div></section>
+
+<section id="side-by-side"><div class="wrap">
+  <div class="label"><b>03</b>Side by side</div>
+  <h2>Same prompt on each model</h2>
+  <p class="sub">Nano Banana 3 images were made in the Gemini app; Nano Banana Pro and Nano Banana 2 through the Runblob API at 2K. First result, no edits.</p>
+  {{COMPARE}}
+</div></section>
+
+<section id="lesson" class="alt"><div class="wrap split">
+  <div>
+    <div class="label"><b>04</b>The transparency test</div>
+    <h2>Why "transparent background" used to fail</h2>
+    <p class="sub">Ask Nano Banana Pro or Nano Banana 2 for a transparent background and you get a picture <em>of</em> transparency — a grey checkerboard baked into the pixels. Nano Banana 3 is the first Nano Banana model that returns a real alpha channel. In Google's evals it scores 0.93 on transparency vs 0.429 for Nano Banana 2.1.</p>
+    <p class="note">Independent testers also found edge halos on some cutouts — check edges before printing. {{SRC:card,sulat,aistudio}}</p>
+  </div>
+  <div class="cmp two">
+    <figure><img src="{{BASE}}assets/gallery/transp-pro.jpg" alt="Nano Banana Pro draws a fake checkerboard instead of a transparent background" loading="lazy"><figcaption>Nano Banana Pro<span>fake checkerboard</span></figcaption></figure>
+    <figure><img src="{{BASE}}assets/gallery/transp-v2.jpg" alt="Nano Banana 2 result for a transparent background prompt" loading="lazy"><figcaption>Nano Banana 2<span>plain white, no alpha</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="verdict"><div class="wrap">
+  <div class="label"><b>05</b>Verdict</div>
+  <h2>Which one should you use?</h2>
+  <div class="grid">
+    <div class="feat"><h4>Nano Banana 3</h4><p>Editing one object, cutouts with real transparency, layers and SVG for designers, brand colours, upscaling to 8K. Faster than Pro.</p><span class="mono">best for editing &amp; assets</span></div>
+    <div class="feat"><h4>Nano Banana Pro</h4><p>Text-heavy posters and covers where every letter must be exact; available today through the Runblob API from $0.013.</p><span class="mono">best for exact text today</span></div>
+    <div class="feat"><h4>Nano Banana 2</h4><p>Near-Pro quality on photos and illustrations for less — the default for bulk generation, from $0.010.</p><span class="mono">best for volume</span></div>
+  </div>
+</div></section>
+
+<section id="faq" class="alt"><div class="wrap">
+  <div class="label"><b>06</b>FAQ</div>
+  <h2>Nano Banana 3 vs Pro FAQ</h2>
+  <div class="faq">{{FAQ}}</div>
+</div></section>

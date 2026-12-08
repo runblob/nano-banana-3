@@ -1,0 +1,78 @@
+<div class="wrap crumbs">
+  <span><a href="{{BASE}}">Nano Banana 3</a> &nbsp;/&nbsp; <b>Prompts</b></span>
+  <span class="mono">Every prompt run by us · first result, no edits</span>
+</div>
+
+<header class="wrap page-hero">
+  <div class="eyebrow"><span class="mono">Prompt gallery</span></div>
+  <h1>Nano Banana 3 prompts</h1>
+  <p class="lead">{{GALLERY_COUNT}} tested prompts — some to make you laugh, some that show what the Nano Banana models can and can't do: exact text, menus, maps, app screens, product shots and the famous "transparent background" trap. Each one was run on Nano Banana Pro and Nano Banana 2; copy a prompt and try it on Nano Banana 3.</p>
+  <div class="cta">
+    <a class="btn btn-accent" href="#gallery">Open the gallery</a>
+    <a class="btn btn-ghost" href="#tips">Prompt tips for Nano Banana 3</a>
+  </div>
+</header>
+
+<section id="gallery"><div class="wrap">
+  <div class="label"><b>01</b>Gallery</div>
+  <h2>Tested prompts with results</h2>
+  <p class="sub">Nano Banana Pro and Nano Banana 2 through the Runblob API at 2K. Nano Banana 3 results from the same prompts are being added.</p>
+  <div class="filters" role="group" aria-label="Filter prompts">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="funny" aria-pressed="false">Funny</button>
+    <button class="chip" type="button" data-f="educational" aria-pressed="false">Educational</button>
+  </div>
+  <div class="gallery">
+{{GALLERY}}
+  </div>
+</div></section>
+
+<section id="tips" class="alt"><div class="wrap">
+  <div class="label"><b>02</b>Prompt tips</div>
+  <h2>How to prompt Nano Banana 3</h2>
+  <ol class="steps">
+    <li><b>Describe the scene, not keywords</b>Subject, setting, light, camera and style in full sentences beat a list of tags.</li>
+    <li><b>Put exact text in quotes</b>Write every word that must appear in "double quotes" and name a standard font — "Helvetica Bold", not "a cool font".</li>
+    <li><b>Name each layer</b>For layers or layered SVG, list the objects one by one and set thinking to <code>high</code>.</li>
+    <li><b>Transparent? Don't mention a floor</b>Ask for a transparent background and avoid "floor", "plinth" or "shadow on the ground" — they become pixels.</li>
+    <li><b>Edit with a mask, not a paragraph</b>Mark the area, say what changes there, and everything outside the mask stays identical.</li>
+    <li><b>Draft at 1K–2K, then upscale</b>Iterate cheaply and upscale only the final image to 4K or 8K.</li>
+  </ol>
+  <p class="note">{{SRC:prompting,devguide}}</p>
+</div></section>
+
+<section id="next"><div class="wrap">
+  <div class="label"><b>03</b>Run them</div>
+  <h2>Run these prompts through the API</h2>
+  <p class="sub">One Runblob API key for Nano Banana Pro, 2, 2.1 and 2 Lite today and Nano Banana 3 at launch. Failed generations are refunded automatically.</p>
+  <div class="cta">
+    <a class="btn btn-accent" href="{{L:next-get-key}}">Get an API key</a>
+    <a class="btn btn-ghost" href="{{BASE}}vs-pro/">Nano Banana 3 vs Pro</a>
+  </div>
+</div></section>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip[data-f]');
+  var cards = document.querySelectorAll('.gcard');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-f');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      cards.forEach(function (card) { card.hidden = f !== 'all' && card.getAttribute('data-cat') !== f; });
+    });
+  });
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-prompt');
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy prompt'; }, 1500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
