@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nano Banana 3 — features, API price, examples and prompts | Runblob</title>
+<meta name="description" content="Nano Banana 3 (gemini-nano-banana-3) by Google: what's new, where to use it, API price per image, real examples next to Nano Banana Pro and Nano Banana 2, prompt guide and FAQ.">
+<link rel="canonical" href="https://runblob.github.io/nano-banana-3/">
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nano Banana 3 — features, API price, examples and prompts">
+<meta property="og:description" content="Google's newest image model: transparent PNG, layers, layered SVG, mask editing, up to 8K. Price, examples vs Nano Banana Pro and 2, prompts and FAQ.">
+<meta property="og:url" content="https://runblob.github.io/nano-banana-3/">
+<meta property="og:image" content="https://runblob.github.io/nano-banana-3/assets/nano-banana-3-info.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0d; --bg-alt:#111115; --s1:#131317; --s2:#1a1a20; --s3:#24242c;
+  --t1:#f2f2f5; --t2:#a9abb8; --t3:#8a8da0;
+  --accent:#7c84ff; --accent-hover:#9197ff; --accent-on:#0a0a0d; --accent-soft:#7c84ff29;
+  --line:#ffffff14; --line-strong:#ffffff2e;
+  --card-light:#f6f7fb;
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:26px;
+  --f-display:"Unbounded",system-ui,sans-serif;
+  --f-ui:"Geist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --logo-filter:none;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f5f8; --bg-alt:#eceef4; --s1:#fff; --s2:#eceef4; --s3:#e1e4ee;
+    --t1:#0e1022; --t2:#4a5273; --t3:#6b7291;
+    --accent:#5962ee; --accent-hover:#4b54de; --accent-on:#fff; --accent-soft:#5962ee1a;
+    --line:#0e102214; --line-strong:#0e102229;
+    --card-light:#fff; --logo-filter:invert(1) brightness(.2);
+    color-scheme:light;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--t1);font:400 16px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--t3)}
+code{overflow-wrap:anywhere;font-family:var(--f-mono);font-size:.88em;background:var(--s2);border:1px solid var(--line);padding:.1em .4em;border-radius:6px;color:var(--t1)}
+
+/* nav */
+.nav{position:sticky;top:14px;z-index:20;margin:16px auto 0;max-width:1280px;padding:0 40px}
+.nav-in{display:flex;align-items:center;gap:28px;padding:12px 14px 12px 22px;border:1px solid var(--line-strong);border-radius:var(--r-lg);background:linear-gradient(180deg,#1c1c24d1,#121218b3);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 12px 36px #0006}
+@media (prefers-color-scheme: light){.nav-in{background:linear-gradient(180deg,#ffffffe0,#ffffffb8);box-shadow:0 12px 36px #0f12331a}}
+.nav-in img{height:30px;width:auto;filter:var(--logo-filter)}
+.nav-links{display:flex;gap:26px;font-size:15px}
+.nav-links a{color:var(--t2)} .nav-links a:hover{color:var(--t1)}
+.nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r-md);font:500 15px var(--f-ui);border:1px solid transparent;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn-white{background:var(--t1);color:var(--bg)} .btn-white:hover{color:var(--bg);opacity:.9}
+.btn-accent{background:var(--accent);color:var(--accent-on)} .btn-accent:hover{background:var(--accent-hover);color:var(--accent-on)}
+.btn-ghost{border-color:var(--line-strong);color:var(--t1)} .btn-ghost:hover{background:var(--s2);color:var(--t1)}
+
+/* crumbs */
+.crumbs{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:22px;font-size:14px;color:var(--t3)}
+.crumbs b{color:var(--t1);font-weight:500}
+.crumbs .mono{text-transform:none;letter-spacing:0}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding-top:44px;padding-bottom:40px}
+.eyebrow{display:flex;align-items:center;gap:12px}
+.spark{width:26px;height:26px}
+h1{font:700 clamp(44px,6.4vw,72px)/1.02 var(--f-display);letter-spacing:-.025em;margin:22px 0 26px}
+.lead{font-size:19px;line-height:1.55;color:var(--t2);margin:0 0 30px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.quick{display:flex;flex-wrap:wrap;gap:14px 26px;margin:30px 0 32px;font-size:15px;font-weight:500}
+.facts{width:100%;border-collapse:collapse}
+.facts th,.facts td{padding:12px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.facts th{width:150px;padding-right:20px;font-size:12px;font-weight:400}
+.facts td{color:var(--t1)}
+.note{font-size:13px;color:var(--t3);margin:12px 0 0}
+.hero-card{background:var(--card-light);border-radius:var(--r-lg);padding:14px;align-self:start}
+.hero-card img{border-radius:10px;width:100%}
+.hero-cap{margin-top:10px;text-transform:none;letter-spacing:.02em}
+.hero-side{display:grid;gap:12px;align-content:start}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.thumbs img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;object-position:top;width:100%;border:1px solid var(--line)}
+
+/* tabs */
+.tabs{border-bottom:1px solid var(--line);position:sticky;top:92px;z-index:10;background:var(--bg)}
+.tabs .wrap{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
+.tabs a{padding:14px 0;color:var(--t2);font-size:15px;white-space:nowrap;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--t1);border-color:var(--accent)}
+.tabs .mono{padding:16px 0;white-space:nowrap}
+
+/* sections */
+section{padding:88px 0;scroll-margin-top:140px}
+section.alt{background:var(--bg-alt)}
+@media (prefers-color-scheme: light){section.alt{background:#eceef4}}
+.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.label b{color:var(--accent);font-weight:500;margin-right:8px}
+h2{font:700 clamp(30px,4.2vw,44px)/1.1 var(--f-display);letter-spacing:-.02em;margin:14px 0 18px}
+h3{font:600 22px/1.25 var(--f-display);letter-spacing:-.01em;margin:44px 0 8px}
+.sub{color:var(--t2);font-size:17px;max-width:720px;margin:0 0 10px}
+.prose p{color:var(--t2);max-width:640px;margin:0 0 20px}
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.feat{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
+.feat h4{margin:0 0 8px;font:600 17px/1.3 var(--f-ui)}
+.feat p{margin:0;color:var(--t2);font-size:15px}
+.feat .mono{display:block;margin-top:14px;text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--t3)}
+
+/* list */
+.list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:18px 1fr auto;gap:6px 14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row i{width:8px;height:8px;background:var(--accent);margin-top:8px}
+.row h4{margin:0;font:600 17px/1.4 var(--f-ui)}
+.row p{grid-column:2/4;margin:0;color:var(--t2);font-size:15px}
+.row .mono{text-transform:none;letter-spacing:.02em}
+.status{margin-top:28px;background:var(--s1);border:1px solid var(--line-strong);border-radius:var(--r-lg);padding:22px}
+.status .mono{color:var(--accent)}
+.status p{margin:10px 0 0;color:var(--t1)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin-top:28px;font-size:15px}
+.tbl th{font-family:var(--f-mono);font-weight:400;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line-strong)}
+.tbl td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);color:var(--t1)}
+.tbl td.dim{color:var(--t2)}
+.tbl .hl{color:var(--accent);font-weight:500}
+.scroll{overflow-x:auto}
+
+/* compare */
+.prompt{background:var(--s1);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;color:var(--t2);font-size:15px;margin:14px 0 18px;max-width:900px}
+.prompt .mono{display:block;margin-bottom:6px;color:var(--accent)}
+.cmp{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:start}
+.cmp figure{margin:0;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px}
+.cmp figure.nb3{border-color:var(--accent)}
+.cmp img{border-radius:10px;width:100%}
+.cmp figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 4px 2px;font-size:14px;font-weight:600}
+.cmp figcaption span{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--t3)}
+.verdict{color:var(--t2);font-size:15px;margin:14px 0 0;max-width:900px}
+
+/* code */
+pre{background:#07070a;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;overflow-x:auto;font:13.5px/1.65 var(--f-mono);color:#e6e7ee;margin:14px 0 0}
+@media (prefers-color-scheme: light){pre{background:#0e1022}}
+pre .c{color:#7d8196} pre .s{color:#a5b0ff}
+
+/* steps */
+.steps{counter-reset:s;list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.steps li{counter-increment:s;background:var(--s1);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 20px 20px 64px;position:relative;color:var(--t2);font-size:15px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:20px;top:20px;font-family:var(--f-mono);color:var(--accent);font-size:13px}
+.steps b{color:var(--t1);display:block;margin-bottom:4px;font-weight:600}
+
+/* faq */
+.faq{max-width:880px;margin-top:28px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:600 17px/1.4 var(--f-ui);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:16px;font:400 24px var(--f-mono);color:var(--t3)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--t2);max-width:760px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--t3);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer img{height:24px;filter:var(--logo-filter);margin-bottom:12px}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{color:var(--t2)}
+
+@media (max-width:980px){
+  .hero,.split{grid-template-columns:minmax(0,1fr);gap:40px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmp figure.nb3{grid-column:1/-1}
+  .nav-links{display:none}
+}
+@media (max-width:640px){
+  .wrap,.nav{padding:0 16px}
+  .nav{top:8px}
+  .nav-in{padding:10px 10px 10px 16px;gap:12px}
+  .nav-in img{height:24px}
+  .nav-cta .btn-ghost{display:none}
+  .btn{height:40px;padding:0 14px;font-size:14px}
+  .tabs{top:76px}
+  section{padding:64px 0}
+  .grid,.steps,.cmp{grid-template-columns:minmax(0,1fr)}
+  .crumbs .mono{display:none}
+  .quick{gap:10px 18px}
+  .facts th{width:120px}
+  .lead{font-size:17px}
+}
+</style>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Nano Banana 3 — features, API price, examples and prompts", "about": "Nano Banana 3 (gemini-nano-banana-3)", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://runblob.github.io/nano-banana-3/assets/nano-banana-3-info.jpg", "author": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"}, "publisher": {"@type": "Organization", "name": "Runblob", "url": "https://runblob.io"}, "mainEntityOfPage": "https://runblob.github.io/nano-banana-3/"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Nano Banana 3?", "acceptedAnswer": {"@type": "Answer", "text": "Nano Banana 3 (gemini-nano-banana-3) is Google's image generation and editing model released on December 8, 2026. It adds transparent PNG, layer decomposition, layered SVG, object segmentation, hard-mask editing and upscaling up to 8K."}}, {"@type": "Question", "name": "When was Nano Banana 3 released?", "acceptedAnswer": {"@type": "Answer", "text": "On December 8, 2026, as a generally available model in the Gemini API and the Gemini app."}}, {"@type": "Question", "name": "Is Nano Banana 3 free?", "acceptedAnswer": {"@type": "Answer", "text": "In the Gemini app it is available to users 18+ with limits that depend on the Google plan. In the Gemini API there is no free tier: the model is paid only."}}, {"@type": "Question", "name": "How much does the Nano Banana 3 API cost?", "acceptedAnswer": {"@type": "Answer", "text": "At Google: $0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K and $0.3402 per 8K; the Batch API is 50% off. Runblob will offer Nano Banana 3 below Google's price."}}, {"@type": "Question", "name": "What is the Nano Banana 3 model id?", "acceptedAnswer": {"@type": "Answer", "text": "gemini-nano-banana-3."}}, {"@type": "Question", "name": "Is Nano Banana 3 better than Nano Banana Pro?", "acceptedAnswer": {"@type": "Answer", "text": "In our same-prompt test it was better at typography, infographics and photorealism, and it adds features Pro does not have: transparency, layers, SVG, masks and 8K. Nano Banana Pro remains a strong, cheaper choice for most images."}}, {"@type": "Question", "name": "What is the maximum resolution of Nano Banana 3?", "acceptedAnswer": {"@type": "Answer", "text": "8K. Google describes native 1K and 2K output with upscaling to 4K and 8K; the model can also upscale existing images."}}, {"@type": "Question", "name": "Can Nano Banana 3 make transparent PNGs and SVG?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It generates transparent RGBA PNGs natively and can return a layered, editable SVG with live text plus a PNG preview."}}, {"@type": "Question", "name": "Can I use the Nano Banana 3 API without a Google Cloud account or from Russia?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, through Runblob: one API key, pay as you go, Russian bank cards, SBP and crypto accepted. Nano Banana 3 is coming next; Nano Banana Pro and Nano Banana 2 work today."}}]}]</script>
+</head>
+<body>
+
+<div class="nav"><div class="nav-in">
+  <a href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=nav-logo&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3" aria-label="Runblob"><img src="assets/runblob-wordmark.svg" alt="runblob" width="110" height="30"></a>
+  <nav class="nav-links">
+    <a href="https://runblob.io/en/models/nano-banana-3?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=nav-model-page&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Nano Banana 3 on Runblob</a>
+    <a href="#price">Price</a>
+    <a href="#examples">Examples</a>
+    <a href="#api">API</a>
+    <a href="https://github.com/runblob/nano-banana-3">GitHub</a>
+  </nav>
+  <div class="nav-cta">
+    <a class="btn btn-ghost" href="#ru">RU</a>
+    <a class="btn btn-white" href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=nav-get-key&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Get an API key</a>
+  </div>
+</div></div>
+
+<div class="wrap crumbs">
+  <span>Models &nbsp;/&nbsp; Nano Banana &nbsp;/&nbsp; <b>Nano Banana 3</b></span>
+  <span class="mono">Checked against Google's announcement, model card and pricing on December 8, 2026</span>
+</div>
+
+<header class="wrap hero">
+  <div>
+    <div class="eyebrow">
+      <svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8bff"/><stop offset=".5" stop-color="#ff5e8a"/><stop offset="1" stop-color="#ffb83d"/></linearGradient></defs><path fill="url(#g)" d="M12 0c.7 6.3 5.7 11.3 12 12-6.3.7-11.3 5.7-12 12-.7-6.3-5.7-11.3-12-12C6.3 11.3 11.3 6.3 12 0z"/></svg>
+      <span class="mono">Google DeepMind · released 8 Dec 2026</span>
+    </div>
+    <h1>Nano Banana 3</h1>
+    <p class="lead">Google's newest image model edits one object at a time, splits a picture into layers, returns transparent PNGs and editable SVG, and goes up to 8K. Here is what it does, what it costs, how it compares with Nano Banana Pro and Nano Banana 2, and how to prompt it.</p>
+    <div class="cta">
+      <a class="btn btn-accent" href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=hero-get-key&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Get a Runblob API key</a>
+      <a class="btn btn-ghost" href="https://runblob.io/en/models/nano-banana-3?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=hero-model-page&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Nano Banana 3 on Runblob</a>
+    </div>
+    <div class="quick">
+      <a href="#new">What's new →</a>
+      <a href="#price">Nano Banana 3 API price →</a>
+      <a href="#examples">Nano Banana 3 vs Pro vs 2 →</a>
+      <a href="#prompts">Prompt guide →</a>
+      <a href="#faq">Is it free? →</a>
+    </div>
+    <table class="facts">
+      <tr><th class="mono">Model id</th><td><code>gemini-nano-banana-3</code></td></tr>
+      <tr><th class="mono">Status</th><td>Generally available at Google from 8 Dec 2026</td></tr>
+      <tr><th class="mono">In Runblob</th><td>Launch in preparation — below Google's price</td></tr>
+      <tr><th class="mono">Output</th><td>Native 1K and 2K; upscaling to 4K and 8K</td></tr>
+      <tr><th class="mono">Google price</th><td>from $0.0336 per 1K image · no free API tier</td></tr>
+      <tr><th class="mono">Provenance</th><td>SynthID watermark and C2PA Content Credentials</td></tr>
+    </table>
+    <p class="note">Model facts come from Google's announcement, the Gemini API model card and pricing page. Examples on this page were generated by us.</p>
+  </div>
+  <div class="hero-side">
+    <div class="hero-card"><img src="assets/nano-banana-3-info.jpg" alt="Nano Banana 3 example: infographic How a banana ripens with clean text" width="1280" height="720" fetchpriority="high"></div>
+    <div class="thumbs">
+      <img src="assets/nano-banana-3-poster.jpg" alt="Nano Banana 3 example: Swiss-style poster" loading="lazy">
+      <img src="assets/nano-banana-3-stickers.jpg" alt="Nano Banana 3 example: sticker sheet" loading="lazy">
+      <img src="assets/nano-banana-3-mug.jpg" alt="Nano Banana 3 example: product photo" loading="lazy">
+    </div>
+    <span class="mono hero-cap">Made with Nano Banana 3 · Gemini app · first result, unedited</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="On this page"><div class="wrap">
+  <span class="mono">On this page</span>
+  <a href="#new">What's new</a><a href="#where">Where to use it</a><a href="#price">Price</a><a href="#examples">Examples</a><a href="#api">API</a><a href="#prompts">Prompts</a><a href="#faq">FAQ</a><a href="#ru">На русском</a>
+</div></nav>
+
+<section id="new"><div class="wrap">
+  <div class="label"><b>01</b>What's new</div>
+  <h2>What changes with<br>Nano Banana 3</h2>
+  <div class="prose">
+    <p>The headline change is object awareness: the model works out where each subject, object and piece of text sits in a picture and can treat it as a separate part. Earlier Nano Banana versions answered every change with a new image, so a small fix could shift the composition, the lighting or a face.</p>
+    <p>With Nano Banana 3 you can change one object and keep every other pixel, split a flat image into reusable layers, and get files a designer can keep working on — transparent PNGs and layered SVG with live text.</p>
+  </div>
+  <div class="grid">
+    <div class="feat"><h4>Transparent PNG</h4><p>Real alpha channel for stickers, icons, logos and product cutouts — no background removal step.</p><span class="mono">imageConfig.background</span></div>
+    <div class="feat"><h4>Layer decomposition</h4><p>One image becomes 3–6 full-canvas layers: background, objects, text, with the hidden area filled in.</p><span class="mono">3–6 PNG layers in one call</span></div>
+    <div class="feat"><h4>Layered SVG</h4><p>Editable <code>image/svg+xml</code> with live &lt;text&gt; and grouped layers, plus a flat PNG preview.</p><span class="mono">imageConfig.task: "SVG_LAYERING"</span></div>
+    <div class="feat"><h4>Object segmentation</h4><p>Cut one or several objects onto transparent PNGs from a tap, a scribble or a description.</p><span class="mono">single · multi · visual markup</span></div>
+    <div class="feat"><h4>Hard-mask editing</h4><p>Edit only the white area of a binary mask; everything outside stays identical.</p><span class="mono">reference_type: BASE_IMAGE + MASK</span></div>
+    <div class="feat"><h4>Upscaling to 8K</h4><p>Upscale an existing image to 2K, 4K or 8K without changing the composition or aspect ratio.</p><span class="mono">imageConfig.task: "UPSCALE"</span></div>
+    <div class="feat"><h4>Brand control</h4><p>Recolor products and graphics with exact HEX codes; restyle text by naming a font.</p><span class="mono">#FF5A1F · "Helvetica Neue Bold"</span></div>
+    <div class="feat"><h4>Depth, normals, masks</h4><p>Pixel-aligned instance segmentation, metric depth and 3D surface normal maps for VFX and 3D.</p><span class="mono">dense visual perception</span></div>
+    <div class="feat"><h4>Thinking &amp; search</h4><p>Thinking levels <code>minimal</code>, <code>medium</code>, <code>high</code>; generation grounded in Google Web and Image Search.</p><span class="mono">default: medium</span></div>
+  </div>
+</div></section>
+
+<section id="where" class="alt"><div class="wrap split">
+  <div>
+    <div class="label"><b>02</b>Availability</div>
+    <h2>Where to use<br>Nano Banana 3</h2>
+    <p class="sub">The rollout is global and started on 8 December 2026. Access differs by audience, and the API is paid only — Google offers no free API tier for this model.</p>
+    <div class="status">
+      <span class="mono">Status in Runblob</span>
+      <p>We're preparing to launch Nano Banana 3 on Runblob at a price below Google's. Nano Banana Pro and Nano Banana 2 work in the same API today. <a href="https://runblob.io/en/models/nano-banana-3?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=where-status&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Launch status →</a></p>
+    </div>
+  </div>
+  <div class="list">
+    <div class="row"><i></i><h4>Everyone</h4><span class="mono">Google</span><p>Gemini app for users 18+, with limits that depend on the Google plan.</p></div>
+    <div class="row"><i></i><h4>Developers</h4><span class="mono">Google</span><p>Gemini API and Google AI Studio with a paid API key, model <code>gemini-nano-banana-3</code>, via <code>generateContent</code> and the Interactions API.</p></div>
+    <div class="row"><i></i><h4>Enterprises</h4><span class="mono">Google</span><p>Gemini for business through the API.</p></div>
+    <div class="row"><i></i><h4>Developers, teams and AI agents</h4><span class="mono">Runblob</span><p>One REST API for every Nano Banana model, no Google Cloud project, pay as you go with cards, crypto, Russian cards and SBP. Nano Banana 3 is next. <a href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=where-runblob&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">runblob.io →</a></p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <div class="label"><b>03</b>Cost</div>
+  <h2>Nano Banana 3 API price</h2>
+  <p class="sub">Official Gemini API price for <code>gemini-nano-banana-3</code>, per generated image. The Batch API is 50% off.</p>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Resolution</th><th>Google, per image</th><th>Google Batch</th><th>Runblob</th></tr>
+    <tr><td>1K</td><td>$0.0336</td><td class="dim">$0.0168</td><td class="hl">below Google at launch</td></tr>
+    <tr><td>2K</td><td>$0.0504</td><td class="dim">$0.0252</td><td class="hl">below Google at launch</td></tr>
+    <tr><td>4K</td><td>$0.113</td><td class="dim">$0.0565</td><td class="hl">below Google at launch</td></tr>
+    <tr><td>8K</td><td>$0.3402</td><td class="dim">$0.1701</td><td class="hl">below Google at launch</td></tr>
+  </table></div>
+  <p class="note">Behind these numbers: $1.50 per 1M input tokens, $30 per 1M image output tokens, $7.50 per 1M text and thinking tokens. Search grounding: 5,000 free requests a month, then $14 per 1,000.</p>
+  <h3>Nano Banana on Runblob today</h3>
+  <div class="scroll"><table class="tbl">
+    <tr><th>Model</th><th>1K</th><th>2K</th><th>4K</th></tr>
+    <tr><td>Nano Banana Pro</td><td class="hl">$0.013</td><td class="hl">$0.015</td><td class="hl">$0.018</td></tr>
+    <tr><td>Nano Banana 2.1</td><td class="hl">$0.010</td><td class="hl">$0.011</td><td class="hl">$0.015</td></tr>
+    <tr><td>Nano Banana 2</td><td class="hl">$0.010</td><td class="hl">$0.011</td><td class="hl">$0.0128</td></tr>
+    <tr><td>Nano Banana 2 Lite</td><td class="hl">$0.006</td><td class="dim">—</td><td class="dim">—</td></tr>
+  </table></div>
+  <p class="note">Prices from, on the Runblob Pro tier. A failed generation is refunded automatically. <a href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=price-current&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Current prices →</a></p>
+</div></section>
+
+<section id="examples" class="alt"><div class="wrap">
+  <div class="label"><b>04</b>Examples</div>
+  <h2>Nano Banana 3 vs Nano Banana Pro vs Nano Banana 2</h2>
+  <p class="sub">The same prompt on each model, first result, no edits. Nano Banana 3 images were made in the Gemini app on 8 December 2026; Nano Banana Pro and Nano Banana 2 through the Runblob API at 2K.</p>
+  <h3>Typography poster</h3><div class="prompt"><span class="mono">Prompt · 3:4</span>Minimalist Swiss-style concert poster. Large bold headline text &quot;NANO BANANA&quot; at the top, subtitle &quot;LIVE IN TOKYO · 12.08.2026&quot; below it, a single giant yellow banana built from simple geometric shapes in the center, off-white paper background, red and black accents, subtle print grain texture.</div><div class="cmp"><figure class="nb3"><img src="assets/nano-banana-3-poster.jpg" alt="Nano Banana 3 — typography poster example" loading="lazy"><figcaption>Nano Banana 3<span>Gemini app</span></figcaption></figure><figure class=""><img src="assets/nano-banana-poster-pro.jpg" alt="Nano Banana Pro — typography poster example" loading="lazy"><figcaption>Nano Banana Pro<span>from $0.015</span></figcaption></figure><figure class=""><img src="assets/nano-banana-poster-v2.jpg" alt="Nano Banana 2 — typography poster example" loading="lazy"><figcaption>Nano Banana 2<span>from $0.011</span></figcaption></figure></div><p class="verdict">Nano Banana 3 sets the cleanest type and a real Swiss grid (one small label repeats); its banana is flat rather than geometric. Pro and 2 follow the geometric brief more literally and also keep the text clean.</p>
+<h3>Infographic</h3><div class="prompt"><span class="mono">Prompt · 16:9</span>Clean flat infographic titled &#x27;How a banana ripens&#x27; with 5 numbered stages from green to brown, each stage labeled with a short caption and the number of days, white background, modern sans-serif typography.</div><div class="cmp"><figure class="nb3"><img src="assets/nano-banana-3-info.jpg" alt="Nano Banana 3 — infographic example" loading="lazy"><figcaption>Nano Banana 3<span>Gemini app</span></figcaption></figure><figure class=""><img src="assets/nano-banana-info-pro.jpg" alt="Nano Banana Pro — infographic example" loading="lazy"><figcaption>Nano Banana Pro<span>from $0.015</span></figcaption></figure><figure class=""><img src="assets/nano-banana-info-v2.jpg" alt="Nano Banana 2 — infographic example" loading="lazy"><figcaption>Nano Banana 2<span>from $0.011</span></figcaption></figure></div><p class="verdict">Nano Banana 3 is publish-ready: title, subtitle, five stages, day ranges, captions and a starchy → sweeter axis, no typos. Pro and 2 also get every stage and day range right.</p>
+<h3>Detail &amp; realism</h3><div class="prompt"><span class="mono">Prompt · 16:9</span>Wide aerial photograph of a dense coastal city at golden hour: hundreds of small boats in the harbor, a red lighthouse, narrow streets with tiny people, terracotta roofs, sharp detail everywhere, realistic DSLR photo.</div><div class="cmp"><figure class="nb3"><img src="assets/nano-banana-3-city.jpg" alt="Nano Banana 3 — detail &amp; realism example" loading="lazy"><figcaption>Nano Banana 3<span>Gemini app</span></figcaption></figure><figure class=""><img src="assets/nano-banana-city-pro.jpg" alt="Nano Banana Pro — detail &amp; realism example" loading="lazy"><figcaption>Nano Banana Pro<span>from $0.015</span></figcaption></figure><figure class=""><img src="assets/nano-banana-city-v2.jpg" alt="Nano Banana 2 — detail &amp; realism example" loading="lazy"><figcaption>Nano Banana 2<span>from $0.011</span></figcaption></figure></div><p class="verdict">Nano Banana 3 is the most photographic: haze on the coastline, café umbrellas and tiny people that hold up when you zoom in. Pro and 2 are close behind.</p>
+<h3>Sticker sheet</h3><div class="prompt"><span class="mono">Prompt · 1:1</span>A sheet of six die-cut vinyl stickers on a plain white background: a banana astronaut, a banana skateboarding, a banana DJ with headphones, a banana wizard, a banana surfing a wave, a banana holding a coffee cup. Bold clean outlines, white sticker border around each, glossy finish, cute modern cartoon style.</div><div class="cmp"><figure class="nb3"><img src="assets/nano-banana-3-stickers.jpg" alt="Nano Banana 3 — sticker sheet example" loading="lazy"><figcaption>Nano Banana 3<span>Gemini app</span></figcaption></figure><figure class=""><img src="assets/nano-banana-stickers-pro.jpg" alt="Nano Banana Pro — sticker sheet example" loading="lazy"><figcaption>Nano Banana Pro<span>from $0.015</span></figcaption></figure><figure class=""><img src="assets/nano-banana-stickers-v2.jpg" alt="Nano Banana 2 — sticker sheet example" loading="lazy"><figcaption>Nano Banana 2<span>from $0.011</span></figcaption></figure></div><p class="verdict">All three draw the six characters correctly; Nano Banana 3 keeps one character design across the sheet and adds small details unasked.</p>
+<h3>Brand colour (HEX)</h3><div class="prompt"><span class="mono">Prompt · 4:5</span>Studio product photo of a glossy ceramic coffee mug in vivid orange-red color (hex FF5A1F), standing on a light grey seamless background next to a ripe yellow banana. Soft daylight from the left, gentle shadow, minimal premium catalog style, sharp focus.</div><div class="cmp"><figure class="nb3"><img src="assets/nano-banana-3-mug.jpg" alt="Nano Banana 3 — brand colour (hex) example" loading="lazy"><figcaption>Nano Banana 3<span>Gemini app</span></figcaption></figure><figure class=""><img src="assets/nano-banana-mug-pro.jpg" alt="Nano Banana Pro — brand colour (hex) example" loading="lazy"><figcaption>Nano Banana Pro<span>from $0.015</span></figcaption></figure><figure class=""><img src="assets/nano-banana-mug-v2.jpg" alt="Nano Banana 2 — brand colour (hex) example" loading="lazy"><figcaption>Nano Banana 2<span>from $0.011</span></figcaption></figure></div><p class="verdict">All three land in the same orange-red range; in a text prompt a HEX code is a hint for every model. Exact colour is what Nano Banana 3&#x27;s HEX recolouring and mask editing are for.</p>
+  <p class="verdict" style="margin-top:36px">More tests with Nano Banana 2.1 and Nano Banana 2 Lite: <a href="https://github.com/runblob/nano-banana-3-api#nano-banana-3-vs-nano-banana-pro-vs-21-vs-2--same-prompt-comparison">full comparison on GitHub →</a></p>
+</div></section>
+
+<section id="api"><div class="wrap">
+  <div class="label"><b>05</b>Developers</div>
+  <h2>Nano Banana 3 API</h2>
+  <p class="sub"><b>Through Google:</b> a paid Gemini API key from Google AI Studio and the model <code>gemini-nano-banana-3</code>.</p>
+<pre><span class="c"># Google Gemini API</span>
+curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" -H "Content-Type: application/json" \
+  -d '{"contents":[{"parts":[{"text":<span class="s">"Minimalist Swiss-style poster, headline \"NANO BANANA\""</span>}]}]}'</pre>
+  <p class="sub" style="margin-top:28px"><b>Through Runblob:</b> one request for every Nano Banana model; Nano Banana 3 gets its own <code>model</code> value at launch. No Google Cloud project, webhooks and idempotent retries included.</p>
+<pre><span class="c"># Runblob — works today with Nano Banana Pro, 2.1 and 2</span>
+curl -X POST https://platform.runblob.io/v1/gemini/generate \
+  -H "Authorization: Bearer $RUNBLOB_API_KEY" -H "Content-Type: application/json" \
+  -d '{"prompt":<span class="s">"Minimalist Swiss-style poster, headline \"NANO BANANA\""</span>,"model":"pro","quality":"2k","aspect_ratio":"3:4"}'
+
+<span class="c"># → {"task_uuid":"…","status":"pending","price":"0.0150"}</span></pre>
+  <p class="note" style="margin-top:16px">Python and Node.js clients, editing with up to 10 reference images, webhooks: <a href="https://github.com/runblob/nano-banana-3-api">runblob/nano-banana-3-api</a> · <a href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=api-get-key&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">get an API key →</a></p>
+</div></section>
+
+<section id="prompts" class="alt"><div class="wrap">
+  <div class="label"><b>06</b>Prompt guide</div>
+  <h2>How to prompt Nano Banana 3</h2>
+  <ol class="steps">
+    <li><b>Put exact text in quotes</b>headline "NANO BANANA", subtitle "LIVE IN TOKYO" — quoted text is rendered letter for letter, small print included.</li>
+    <li><b>Name the format</b>"vertical 3:4 poster", "16:9 infographic", "square sticker sheet".</li>
+    <li><b>Ask for transparency directly</b>"isolated on a transparent background, no shadow" — in the API set the background to transparent.</li>
+    <li><b>Use HEX codes and font names</b>"recolor the mug to #FF5A1F", "set the headline in Helvetica Neue Bold".</li>
+    <li><b>Say what must not change</b>"change only the jacket color, keep the face, pose and background exactly the same" — or send a mask.</li>
+    <li><b>Ask for layers when you'll keep editing</b>Background, product and text as separate layers, or a layered SVG for vector tools.</li>
+    <li><b>Raise thinking for complex layouts</b><code>high</code> for dense infographics, menus and diagrams; <code>minimal</code> for fast drafts.</li>
+    <li><b>Ground facts in search</b>For infographics with real numbers, let the model use Google Search grounding instead of inventing figures.</li>
+  </ol>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="label"><b>07</b>FAQ</div>
+  <h2>Nano Banana 3 FAQ</h2>
+  <div class="faq"><details><summary>What is Nano Banana 3?</summary><p>Nano Banana 3 (gemini-nano-banana-3) is Google&#x27;s image generation and editing model released on December 8, 2026. It adds transparent PNG, layer decomposition, layered SVG, object segmentation, hard-mask editing and upscaling up to 8K.</p></details><details><summary>When was Nano Banana 3 released?</summary><p>On December 8, 2026, as a generally available model in the Gemini API and the Gemini app.</p></details><details><summary>Is Nano Banana 3 free?</summary><p>In the Gemini app it is available to users 18+ with limits that depend on the Google plan. In the Gemini API there is no free tier: the model is paid only.</p></details><details><summary>How much does the Nano Banana 3 API cost?</summary><p>At Google: $0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K and $0.3402 per 8K; the Batch API is 50% off. Runblob will offer Nano Banana 3 below Google&#x27;s price.</p></details><details><summary>What is the Nano Banana 3 model id?</summary><p>gemini-nano-banana-3.</p></details><details><summary>Is Nano Banana 3 better than Nano Banana Pro?</summary><p>In our same-prompt test it was better at typography, infographics and photorealism, and it adds features Pro does not have: transparency, layers, SVG, masks and 8K. Nano Banana Pro remains a strong, cheaper choice for most images.</p></details><details><summary>What is the maximum resolution of Nano Banana 3?</summary><p>8K. Google describes native 1K and 2K output with upscaling to 4K and 8K; the model can also upscale existing images.</p></details><details><summary>Can Nano Banana 3 make transparent PNGs and SVG?</summary><p>Yes. It generates transparent RGBA PNGs natively and can return a layered, editable SVG with live text plus a PNG preview.</p></details><details><summary>Can I use the Nano Banana 3 API without a Google Cloud account or from Russia?</summary><p>Yes, through Runblob: one API key, pay as you go, Russian bank cards, SBP and crypto accepted. Nano Banana 3 is coming next; Nano Banana Pro and Nano Banana 2 work today.</p></details></div>
+</div></section>
+
+<section id="ru" class="alt" lang="ru"><div class="wrap split">
+  <div>
+    <div class="label"><b>RU</b>На русском</div>
+    <h2>Nano Banana 3 в России</h2>
+    <p class="sub">Новая модель Google для генерации и редактирования изображений, вышла 8 декабря 2026 года.</p>
+    <div class="status">
+      <span class="mono">Статус в Runblob</span>
+      <p>Готовим запуск Nano Banana 3 — дешевле официальной цены Google. Уже сейчас доступны Nano Banana Pro (от $0,013) и Nano Banana 2 (от $0,010). <a href="https://runblob.io/ru/models/nano-banana-3?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=ru-status&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Статус запуска →</a></p>
+    </div>
+  </div>
+  <div class="list">
+    <div class="row"><i></i><h4>Что умеет</h4><span class="mono">Google</span><p>Прозрачный PNG, разбор картинки на 3–6 слоёв, слоёный SVG с редактируемым текстом, вырезание объектов, правка строго по маске, апскейл до 8K, перекраска по HEX и смена шрифта по названию.</p></div>
+    <div class="row"><i></i><h4>Где попробовать</h4><span class="mono">Google</span><p>В приложении Gemini — всем с 18 лет, с лимитами. В Gemini API — только платно, бесплатного тарифа нет.</p></div>
+    <div class="row"><i></i><h4>Цена у Google</h4><span class="mono">API</span><p>$0,0336 за картинку 1K, $0,0504 — 2K, $0,113 — 4K, $0,3402 — 8K.</p></div>
+    <div class="row"><i></i><h4>Без зарубежной карты</h4><span class="mono">Runblob</span><p>Без аккаунта Google Cloud: российские карты, СБП, криптовалюта, оплата по факту. <a href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=ru-get-key&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Получить API-ключ →</a></p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <img src="assets/runblob-wordmark.svg" alt="runblob" width="88" height="24">
+    <div>Nano Banana, Gemini and SynthID are trademarks of Google LLC. This page is independent and is not affiliated with or endorsed by Google.</div>
+  </div>
+  <nav>
+    <a href="https://runblob.io/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=footer-site&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">runblob.io</a>
+    <a href="https://runblob.io/en/models/nano-banana-3?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=nano-banana-3&amp;utm_content=footer-model-page&amp;utm_term=nano-banana-3&amp;rb_cl=gh-nano-banana-3">Nano Banana 3 on Runblob</a>
+    <a href="https://github.com/runblob/nano-banana-3-api">Nano Banana API client</a>
+    <a href="https://github.com/runblob/agent-skills">Agent skills</a>
+    <a href="https://github.com/runblob/nano-banana-3">Source</a>
+  </nav>
+</div></footer>
+</body>
+</html>

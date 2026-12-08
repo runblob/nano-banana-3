@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://runblob.github.io/nano-banana-3/sitemap.xml

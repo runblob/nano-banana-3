@@ -2,7 +2,7 @@
 
 **Nano Banana 3** (`gemini-nano-banana-3`) is Google's newest image generation and editing model, released on **December 8, 2026**. This page collects everything in one place: what Nano Banana 3 can do, where to use it, how much the Nano Banana 3 API costs, real examples next to Nano Banana Pro and Nano Banana 2, and prompts that work.
 
-**Official Runblob page:** [runblob.io/models/nano-banana-3](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3) · [на русском](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page-ru&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
+**Website:** [runblob.github.io/nano-banana-3](https://runblob.github.io/nano-banana-3/) · **Official Runblob page:** [runblob.io/models/nano-banana-3](https://runblob.io/en/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3) · [на русском](https://runblob.io/ru/models/nano-banana-3?utm_source=github&utm_medium=readme&utm_campaign=nano-banana-3&utm_content=intro-page-ru&utm_term=nano-banana-3&rb_cl=gh-nano-banana-3)
 
 <p align="center">
   <img src="assets/nano-banana-3-poster.jpg" width="32%" alt="Nano Banana 3 example: Swiss-style typography poster">
@@ -33,7 +33,7 @@
 | Released | December 8, 2026 — generally available |
 | Input | text, images, video |
 | Output | images (PNG, transparent PNG, layered SVG) and text |
-| Resolution | `1K` (default), `2K`, `4K`, `8K` |
+| Resolution | native `1K` (default) and `2K`; upscaling to `4K` and `8K` |
 | Thinking | `minimal`, `medium` (default), `high` |
 | Grounding | Google Web and Image Search |
 | Watermark | SynthID on every image |
@@ -45,7 +45,7 @@ Google positions Nano Banana 3 as its most precise image model: instead of regen
 
 | Feature | What it does | In the Gemini API (`generateContent`) |
 | --- | --- | --- |
-| **8K output** | Native 1K, 2K, 4K and 8K images | image size `1K` … `8K` |
+| **Up to 8K** | Native 1K and 2K; upscaling to 4K and 8K | output sizes `1K` … `8K` |
 | **Transparent PNG** | Real alpha channel for product shots, icons, stickers, logos | `imageConfig.background` |
 | **Layer decomposition** | Split an image into 3–6 full-canvas layers (background, objects, text), hidden background filled in | layer decomposition mode |
 | **Layered SVG** | Editable `image/svg+xml` with live `<text>` and `<g>` groups, plus a flat PNG preview | `imageConfig.task: "SVG_LAYERING"` |
@@ -165,7 +165,7 @@ At Google: $0.0336 per 1K image, $0.0504 per 2K, $0.113 per 4K and $0.3402 per 8
 In our same-prompt test it was better at typography, infographics and photorealism, and it adds features Pro does not have: transparency, layers, SVG, masks and 8K. Nano Banana Pro remains a strong, cheaper choice for most images.
 
 **What is the maximum resolution of Nano Banana 3?**
-8K. It can also upscale existing images to 2K, 4K or 8K.
+8K. Google describes native 1K and 2K output with upscaling to 4K and 8K; it can also upscale existing images.
 
 **Can Nano Banana 3 make transparent PNGs and SVG?**
 Yes. It generates transparent RGBA PNGs natively and can return a layered, editable SVG with live text.
